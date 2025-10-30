@@ -1,0 +1,5 @@
+/fiori-gen-cap-ui Fix the existing SAP Fiori Elements List Report application "purchaseorders" in this CAP project.
+Ensure it correctly consumes the CAP OData service "CatalogService" and uses the entity "PurchaseOrder".
+Update manifest.json and annotations.cds if needed, but do not regenerate the whole app.
+The main entity set should be "PurchaseOrder".
+Make sure the service path is "/odata/v4/CatalogService/".

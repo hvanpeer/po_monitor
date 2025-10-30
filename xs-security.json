@@ -1,0 +1,34 @@
+{
+  "xsappname": "po-monitor-dev-promocean",
+  "tenant-mode": "dedicated",
+
+  "oauth2-configuration": {
+    "redirectUris": [
+      "https://po_monitor-approuter-optimistic-swan-po.cfapps.eu10-005.hana.ondemand.com/login/callback",
+      "https://*.cfapps.eu10-005.hana.ondemand.com/login/callback"
+    ],
+    "tokenValidity": 3600,
+    "refreshTokenValidity": 604800,
+    "grantTypes": ["authorization_code", "refresh_token"],
+    "credentialTypes": ["binding-secret"],
+    "allowedIdentityProviders": ["*"]
+  },
+
+  "scopes": [
+    { "name": "$XSAPPNAME.Display", "description": "Display UI and OData" },
+    { "name": "$XSAPPNAME.Backend", "description": "CAP backend S2S access" }
+  ],
+
+  "role-templates": [
+    {
+      "name": "Viewer",
+      "description": "View data in UI",
+      "scope-references": ["$XSAPPNAME.Display"]
+    },
+    {
+      "name": "BackendUser",
+      "description": "System access to backend",
+      "scope-references": ["$XSAPPNAME.Backend"]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Please backup project once a day or before big changes:
+
+cd /home/user/projects/PO_Monitor
+zip -r test/PO_Monitor_backup.zip . -x "node_modules/*"
+
+At restore the backup file to the project directory
+unzip test/PO_Monitor_backup.zip -d /home/user/projects/PO_Monitor
+Make sure to stop any running processes and close any open files before restoring.
+To restore the backup, navigate to the project directory and run the unzip command:
+unzip test/PO_Monitor_backup.zip -d /home/user/projects/PO_Monitor
+npm install to install all required packages

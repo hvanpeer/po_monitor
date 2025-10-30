@@ -1,0 +1,133 @@
+{
+    "namespace": "catalogService",
+    "entities": [
+        {
+            "name": "PurchaseOrders",
+            "label": "Purchase Order",
+            "associations": [],
+            "labelPlural": "Purchase Orders",
+            "elements": [
+                {
+                    "name": "ID",
+                    "type": "UUID",
+                    "key": true,
+                    "label": ""
+                },
+                {
+                    "name": "purchaseOrderId",
+                    "type": "String(10)",
+                    "label": "Purchase Order Id",
+                    "additionalInfo": "Unique identifier for the purchase order",
+                    "essentialElement": true,
+                    "semanticKey": true
+                },
+                {
+                    "name": "supplierName",
+                    "type": "String(50)",
+                    "label": "Supplier Name",
+                    "additionalInfo": "Name of the supplier providing the goods",
+                    "key": false,
+                    "essentialElement": true
+                },
+                {
+                    "name": "orderDate",
+                    "type": "Date",
+                    "label": "Order Date",
+                    "additionalInfo": "Date when the purchase order was created",
+                    "key": false,
+                    "essentialElement": true
+                },
+                {
+                    "name": "totalAmount",
+                    "type": "Decimal",
+                    "label": "Total Amount",
+                    "additionalInfo": "Total amount for the purchase order",
+                    "key": false,
+                    "essentialElement": false
+                },
+                {
+                    "name": "status",
+                    "type": "String(20)",
+                    "label": "Status",
+                    "additionalInfo": "Current status of the purchase order, e.g., 'Pending', 'Completed'",
+                    "key": false,
+                    "essentialElement": false,
+                    "values": [
+                        "Pending",
+                        "Completed"
+                    ],
+                    "hasFixedValuesList": true,
+                    "hasColorsOrCriticality": true,
+                    "reason": "The status of a purchase order can be considered good or bad depending on its value. 'Pending' might indicate that action is required, while 'Completed' suggests a successful conclusion.",
+                    "mapping": [
+                        {
+                            "value": "Pending",
+                            "colorOrCriticality": "critical",
+                            "reason": "'Pending' status indicates that the purchase order is not yet fulfilled, which may require attention or action."
+                        },
+                        {
+                            "value": "Completed",
+                            "colorOrCriticality": "positive",
+                            "reason": "'Completed' status indicates that the purchase order has been successfully fulfilled, which is generally considered a positive outcome."
+                        }
+                    ],
+                    "criticalities": [
+                        2,
+                        3
+                    ]
+                }
+            ]
+        }
+    ],
+    "service": {
+        "name": "catalogServiceSrv",
+        "path": "srv/service.cds"
+    },
+    "applications": [
+        {
+            "name": "purchaseorders",
+            "pages": [
+                {
+                    "type": "ListReport",
+                    "entityType": "PurchaseOrders",
+                    "listReportContent": {
+                        "filters": [],
+                        "loadDataOnAppLaunch": "Auto",
+                        "tables": []
+                    }
+                },
+                {
+                    "type": "ObjectPage",
+                    "entityType": "PurchaseOrders",
+                    "objectPageContent": {
+                        "sections": [
+                            {
+                                "title": "Purchase Order Details",
+                                "id": "purchaseOrderDetailsSection",
+                                "isTableSection": false,
+                                "fields": [
+                                    "purchaseOrderId",
+                                    "supplierName",
+                                    "orderDate",
+                                    "totalAmount",
+                                    "status"
+                                ]
+                            }
+                        ],
+                        "tabs": [
+                            {
+                                "id": "detailsTab",
+                                "title": "Details",
+                                "subsections": [
+                                    "purchaseOrderDetailsSection"
+                                ]
+                            }
+                        ],
+                        "chartSections": [],
+                        "tableSectionAssociations": []
+                    }
+                }
+            ]
+        }
+    ]
+}

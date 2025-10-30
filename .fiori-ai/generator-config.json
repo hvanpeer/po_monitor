@@ -1,0 +1,31 @@
+{
+    "version": "0.2",
+    "floorplan": "FE_LROP",
+    "project": {
+        "name": "purchaseorders",
+        "targetFolder": "/home/user/projects/PO_Monitor",
+        "title": "AI generated App purchaseorders",
+        "description": "AI generated App purchaseorders",
+        "ui5Version": "1.136.0",
+        "localUI5Version": "1.82.2",
+        "sapux": true
+    },
+    "service": {
+        "servicePath": "/odata/v4/catalog-service-srv/",
+        "capService": {
+            "projectPath": "/home/user/projects/PO_Monitor",
+            "serviceName": "catalogServiceSrv",
+            "serviceCdsPath": "srv/service"
+        }
+    },
+    "entityConfig": {
+        "mainEntity": {
+            "entityName": "PurchaseOrders"
+        }
+    },
+    "projectTemplateType": "LIST_REPORT_OBJECT_PAGE",
+    "telemetryData": {
+        "generationSourceName": "AI Headless",
+        "generationSourceVersion": "1.19.1"
+    }
+}

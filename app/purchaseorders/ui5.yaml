@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: purchaseorders
+type: application
+
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        # ↴ Stuur alle /sap/... calls via je BTP Destination
+        backend:
+          - path: /sap
+            destination: MSD_Client900
+        # UI5 runtime van CDN
+        ui5:
+          - path: /resources
+            url: https://sapui5.hana.ondemand.com
+          - path: /test-resources
+            url: https://sapui5.hana.ondemand.com
+
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300

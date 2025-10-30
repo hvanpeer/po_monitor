@@ -1,0 +1,30 @@
+Getting key key-conn for service instance conn-po as hans.van.peer@soapeople.com...
+
+{
+  "credentials": {
+    "clientid": "sb-clonecd8429648f714c4aa18e858113cff6ac!b587149|connectivity!b500474",
+    "clientsecret": "8eb904a4-811a-42b5-b650-95b863898628$rBmUQie3lGhi5_li69pNRg5-0VT7TWHwmoDuRf5icuY=",
+    "credential-type": "binding-secret",
+    "identityzone": "soapeople-tdd",
+    "onpremise_proxy_host": "connectivityproxy.internal.cf.eu10-005.hana.ondemand.com",
+    "onpremise_proxy_http_port": "20003",
+    "onpremise_proxy_ldap_port": "20001",
+    "onpremise_proxy_port": "20003",
+    "onpremise_proxy_rfc_port": "20001",
+    "onpremise_socks5_proxy_port": "20004",
+    "region_configuration_id": "cf-eu10-005",
+    "tenantid": "ff936dde-057b-4d46-a263-18e819f58ba4",
+    "tenantmode": "dedicated",
+    "token-type": [
+      "xsuaa",
+      "ias"
+    ],
+    "token_service_domain": "authentication.eu10.hana.ondemand.com",
+    "token_service_url": "https://soapeople-tdd.authentication.eu10.hana.ondemand.com",
+    "uaadomain": "authentication.eu10.hana.ondemand.com",
+    "url": "https://soapeople-tdd.authentication.eu10.hana.ondemand.com",
+    "verificationkey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2ZnfqHLUDIlLKk3q/1I8\n6VFElmJziW8foQjLJBBGX5GqvOlLjnjH7Je6FcuiCCIYfkN2GvlBOJdyWWPuHfmK\nCrKwW8P9yWzB3WpzkUJzVszgDkBY/139GPTrjz+Sr3ZMMzhDlxZ2MPI+qac6I6XJ\nnT1mBbsBv16bXs20ZyyVW/S0iC3qcpNdHp4VgiJ1LbqGqyNtKyrI/FsQT2Z7h02I\n9tApOi3Kr45bygz9QY4Q2egNhJwu4UKlc/+9AnLTLtlkHgGYfOaIqpyv25/1Gqyw\nHFonoOuA8mcjF2hF0ZoWlZ1TJ7xAXmeUyDSvPCNH0kosAleCvyzi3/xRl6Sgo6Jr\nswIDAQAB\n-----END PUBLIC KEY-----",
+    "xsappname": "clonecd8429648f714c4aa18e858113cff6ac!b587149|connectivity!b500474"
+  }
+}
+

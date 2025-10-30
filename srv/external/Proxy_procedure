@@ -1,0 +1,5 @@
+At every change of ZFIORI_PO_SRV:
+
+cd /home/user/projects/PO_Monitor
+cds import srv/external/ZFIORI_PO_SRV.xml
+

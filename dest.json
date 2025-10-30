@@ -1,0 +1,23 @@
+Getting key key-dest for service instance dest-po as hans.van.peer@soapeople.com...
+
+{
+  "credentials": {
+    "clientid": "sb-clonea51bf81968d2439d9659a3ed30a8c57e!b587149|destination-xsappname!b404",
+    "clientsecret": "9e2f8cb7-9e3b-4d54-bb93-0cab6a86eafd$xvJ6cH9ejgX74QZckXSfb5IQoAW3XViEhySRZ7WURp8=",
+    "credential-type": "binding-secret",
+    "identityzone": "soapeople-tdd",
+    "instanceid": "a51bf819-68d2-439d-9659-a3ed30a8c57e",
+    "tenantid": "ff936dde-057b-4d46-a263-18e819f58ba4",
+    "tenantmode": "dedicated",
+    "token-type": [
+      "xsuaa",
+      "ias"
+    ],
+    "uaadomain": "authentication.eu10.hana.ondemand.com",
+    "uri": "https://destination-configuration.cfapps.eu10.hana.ondemand.com",
+    "url": "https://soapeople-tdd.authentication.eu10.hana.ondemand.com",
+    "verificationkey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2ZnfqHLUDIlLKk3q/1I8\n6VFElmJziW8foQjLJBBGX5GqvOlLjnjH7Je6FcuiCCIYfkN2GvlBOJdyWWPuHfmK\nCrKwW8P9yWzB3WpzkUJzVszgDkBY/139GPTrjz+Sr3ZMMzhDlxZ2MPI+qac6I6XJ\nnT1mBbsBv16bXs20ZyyVW/S0iC3qcpNdHp4VgiJ1LbqGqyNtKyrI/FsQT2Z7h02I\n9tApOi3Kr45bygz9QY4Q2egNhJwu4UKlc/+9AnLTLtlkHgGYfOaIqpyv25/1Gqyw\nHFonoOuA8mcjF2hF0ZoWlZ1TJ7xAXmeUyDSvPCNH0kosAleCvyzi3/xRl6Sgo6Jr\nswIDAQAB\n-----END PUBLIC KEY-----",
+    "xsappname": "clonea51bf81968d2439d9659a3ed30a8c57e!b587149|destination-xsappname!b404"
+  }
+}
+

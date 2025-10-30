@@ -1,0 +1,46 @@
+{
+  "name": "PO_Monitor",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^3.26.4",
+    "@sap-cloud-sdk/http-client": "^3.26.4",
+    "@sap-cloud-sdk/resilience": "^3.26.4",
+    "@sap/cds": "^9",
+    "@sap/xsenv": "^6.0.0",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "cds-plugin-ui5": "^0.13.0",
+    "@ui5/cli": "^4"
+  },
+  "scripts": {
+     "start": "cds-serve",
+    "watch-purchaseorders": "cds watch --open purchaseorders/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "build:ui": "cd app/purchaseorders && npx ui5 build --all",
+    "build:cap": "cds build",
+    "build": "npm run build:ui && npm run build:cap"
+  },
+  "engines": {
+    "node": "18.x"
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/purchaseorders"
+  ],
+  "cds": {
+    "requires": {
+      "ZFIORI_PO_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/ZFIORI_PO_SRV",
+        "credentials": {
+          "destination": "MSD_Client900"
+        }
+      }
+    }
+  }
+}

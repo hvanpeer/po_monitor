@@ -1,0 +1,6 @@
+ID;purchaseOrderId;supplierName;orderDate;totalAmount;status_code
+da5cb828-3429-4c64-aa99-0af912991caf;PO001;Global Tech Supplies;2023-09-15;1500.75;Pending
+9da791a7-1cb6-4285-8377-042190017309;PO002;Office Essentials Inc.;2023-09-18;3200.50;Completed
+8624d142-b5e6-4fc0-9e5c-3ae3d936bf94;PO003;Industrial Parts Co.;2023-09-20;450.00;Pending
+08a1dde0-f438-45de-a3b1-a432d9ca83bc;PO004;Eco-Friendly Goods;2023-09-22;980.25;Completed
+a23336ee-8602-46a1-9178-6db41a1bbc28;PO005;Tech Innovations Ltd.;2023-09-25;2100.00;Pending

@@ -1,0 +1,63 @@
+ID: po-monitor
+_schema-version: '3.1'
+version: 1.0.0
+
+modules:
+
+  - name: purchaseorders
+    type: html5
+    path: app/purchaseorders
+    build-parameters:
+      builder: custom
+      build-result: dist
+      commands:
+        - npm ci
+        - npx ui5 build --all --clean-dest
+      supported-platforms: []
+      
+  - name: po_monitor_approuter
+    type: approuter.nodejs
+    path: approuter
+    parameters:
+      memory: 256M
+    requires:
+      - name: xsuaa-po
+      - name: dest-po
+      - name: html5-host
+    properties:
+      TENANT_HOST_PATTERN: '^(.*)-${space}-${app-name}.${default-domain}'
+    build-parameters:
+      ignore: ["node_modules/"]
+
+  - name: po_monitor_ui_deployer
+    type: com.sap.html5.application-content
+    path: .
+    requires:
+      - name: html5-host
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - app/purchaseorders/dist
+          name: purchaseorders
+          target-path: resources/
+
+resources:
+  - name: html5-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+
+  - name: xsuaa-po
+    type: org.cloudfoundry.managed-service
+    parameters:
+      path: ./xs-security.json
+      service: xsuaa
+      service-plan: application
+
+  - name: dest-po
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite

@@ -1,0 +1,18 @@
+{
+  "welcomeFile": "/purchaseorders/index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/purchaseorders/(.*)$",
+      "target": "/$1",
+      "service": "html5-apps-repo-rt",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/odata/(.*)$",
+      "target": "/$1",
+      "authenticationType": "xsuaa",
+      "destination": "po_monitor"
+    }
+  ]
+}

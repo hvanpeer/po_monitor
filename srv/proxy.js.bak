@@ -1,0 +1,6 @@
+const cds = require('@sap/cds');
+
+module.exports = async function () {
+  const ecc = await cds.connect.to('ZFIORI_PO_SRV');
+  this.on('READ', 'PurchaseOrders', req => ecc.run(req.query));
+};

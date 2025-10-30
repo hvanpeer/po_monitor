@@ -1,0 +1,36 @@
+---
+applications:
+
+  # === Backend: CAP service ===
+  - name: po_monitor
+    path: .
+    memory: 256M
+    buildpacks:
+      - nodejs_buildpack
+    command: npm start
+    random-route: true
+    services:
+      - dest-po
+      - conn-po
+      - xsuaa-po
+    env:
+      DEST_NAME: MSD_Client900
+
+  # === Frontend: Approuter ===
+  - name: po_monitor-approuter
+    path: approuter
+    memory: 128M
+    random-route: true
+    buildpacks:
+      - nodejs_buildpack
+    env:
+      destinations: >
+        [
+          {
+            "name": "po_monitor",
+            "url": "https://po_monitor-boring-puku-io.cfapps.eu10-005.hana.ondemand.com",
+            "forwardAuthToken": true
+          }
+        ]
+    services:
+      - xsuaa-po
